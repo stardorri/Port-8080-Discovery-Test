@@ -1,0 +1,15 @@
+test_foreign_key (test_project.Tests.test_foreign_key) ... ok
+test_index (test_project.Tests.test_index) ... ok
+test_injection (test_project.Tests.test_injection) ... ok
+test_persistence (test_project.Tests.test_persistence) ... ok
+test_range (test_project.Tests.test_range) ... ok
+test_retention (test_project.Tests.test_retention) ... ok
+test_rollback (test_project.Tests.test_rollback) ... ok
+test_scope (test_project.Tests.test_scope) ... ok
+test_score (test_project.Tests.test_score) ... ok
+test_unknown (test_project.Tests.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.111s
+
+OK
