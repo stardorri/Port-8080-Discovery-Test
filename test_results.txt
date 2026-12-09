@@ -105,6 +105,9 @@ test_summary_nonexistent_session (test_database.TestDatabaseQueries.test_summary
 test_summary_severity_statistics (test_database.TestDatabaseQueries.test_summary_severity_statistics) ... ok
 test_summary_status_counts (test_database.TestDatabaseQueries.test_summary_status_counts) ... ok
 test_summary_total_ports (test_database.TestDatabaseQueries.test_summary_total_ports) ... ok
+test_empty_session_count (test_database.TestSessionCount.test_empty_session_count) ... ok
+test_multiple_session_count (test_database.TestSessionCount.test_multiple_session_count) ... ok
+test_single_session_count (test_database.TestSessionCount.test_single_session_count) ... ok
 test_failed_migration_rolls_back (test_migrations.TestMigrations.test_failed_migration_rolls_back) ... ok
 test_foreign_keys_remain_enabled (test_migrations.TestMigrations.test_foreign_keys_remain_enabled) ... ok
 test_fresh_database_version (test_migrations.TestMigrations.test_fresh_database_version) ... ok
@@ -158,6 +161,6 @@ test_ipv6_rejected (test_scanner.TestTargetValidation.test_ipv6_rejected) ... ok
 test_valid_loopback (test_scanner.TestTargetValidation.test_valid_loopback) ... ok
 
 ----------------------------------------------------------------------
-Ran 158 tests in 3.789s
+Ran 161 tests in 3.873s
 
 OK

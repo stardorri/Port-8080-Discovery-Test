@@ -26,7 +26,6 @@ def show_overview(db):
 
     st.header("Overview")
 
-    report = db.integrity_report()
     sessions = db.list_sessions(limit=50)
 
     latest = (
@@ -39,7 +38,7 @@ def show_overview(db):
 
     col1.metric(
         "Total scans",
-        report["record_counts"]["scan_sessions"]
+        db.count_sessions()
     )
 
     col2.metric(
