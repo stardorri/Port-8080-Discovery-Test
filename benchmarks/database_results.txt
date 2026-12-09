@@ -1,0 +1,37 @@
+DATABASE PERFORMANCE BENCHMARK
+============================================================
+Python: 3.12.4
+Platform: Windows-11-10.0.26300-SP0
+Sessions: 1,000
+Observations per session: 100
+Total observations: 100,000
+Minimum severity: 70
+Timed runs per approach: 10
+Random seed: 42
+
+Generating synthetic observations...
+
+CORRECTNESS CHECK
+------------------------------------------------------------
+Identical query results: PASSED
+Severity index usage: PASSED
+Matching observations: 1,041
+
+QUERY PLANS
+------------------------------------------------------------
+Without severity index:
+  SCAN observations
+  USE TEMP B-TREE FOR ORDER BY
+
+With severity index:
+  SEARCH observations USING INDEX idx_observations_severity (severity>?)
+  USE TEMP B-TREE FOR RIGHT PART OF ORDER BY
+
+PERFORMANCE RESULTS
+------------------------------------------------------------
+Without index: 0.005976 seconds
+With index:    0.003441 seconds
+Speedup: 1.74x
+Execution time reduction: 42.42%
+
+Temporary benchmark database removed.

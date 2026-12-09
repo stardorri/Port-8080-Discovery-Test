@@ -85,9 +85,9 @@ def handle_scan(args, db: Database) -> dict:
         args.end
     )
 
-    session_id = db.save(
-        observations[0].host,
-        [item.to_tuple() for item in observations]
+    session_id = db.save_observations(
+    observations[0].host,
+    observations,
     )
 
     return {

@@ -116,3 +116,73 @@ python -m benchmarks.benchmark_analysis
 ```
 
 The recorded benchmark output is available in `benchmark_results.txt`.
+
+## Database Query Performance Benchmark
+
+### Objective
+
+Evaluate the effectiveness of SQLite indexing when retrieving high-severity observations from a large historical dataset.
+
+### Methodology
+
+The benchmark generated 100,000 synthetic observations distributed across 1,000 scan sessions, with 100 observations per session. A fixed random seed of 42 was used to ensure reproducibility.
+
+The same parameterized SQL query was executed with and without the severity index, using a minimum severity threshold of 70. Each approach included a warm-up execution followed by 10 timed runs. Median execution times were recorded.
+
+SQLite's `EXPLAIN QUERY PLAN` was used to verify index utilization. Query results were compared to ensure that indexing did not alter the returned data.
+
+### Environment
+
+- Python: 3.12.4
+- Operating system: Windows 11
+- Database engine: SQLite
+- Total observations: 100,000
+- Matching observations: 1,041
+- Timed runs per approach: 10
+
+### Results
+
+| Measurement | Result |
+|---|---:|
+| Without severity index | 0.005976 seconds |
+| With severity index | 0.003441 seconds |
+| Query speedup | 1.74x |
+| Execution time reduction | 42.42% |
+| Identical query results | PASSED |
+| Severity index utilization | PASSED |
+
+### Query Execution Plans
+
+Without the severity index:
+
+- SCAN observations
+- USE TEMP B-TREE FOR ORDER BY
+
+With the severity index:
+
+- SEARCH observations USING INDEX idx_observations_severity (severity>?)
+- USE TEMP B-TREE FOR RIGHT PART OF ORDER BY
+
+### Analysis
+
+The indexed query demonstrated a 42.42% reduction in median execution time while returning identical results. The execution plans confirmed that SQLite used the severity index rather than performing a full table scan.
+
+Approximately 1.04% of the synthetic observations satisfied the severity threshold, making this a selective query suitable for demonstrating the benefits of indexing.
+
+The results demonstrate how relational database indexing can improve the efficiency of retrieving prioritized investigative records.
+
+### Limitations
+
+The benchmark uses synthetic data and warmed query execution. Results are specific to the tested hardware, dataset, query, and software environment.
+
+Indexing introduces additional storage requirements and maintenance overhead during database writes. These costs were not measured in this experiment.
+
+The benchmark evaluates a specific severity query rather than overall application performance. It does not perform network scanning or modify an existing application database.
+
+### Reproduction
+
+Run the benchmark from the project root:
+
+`python -m benchmarks.benchmark_database`
+
+The recorded benchmark output is available in `benchmarks/database_results.txt`.
