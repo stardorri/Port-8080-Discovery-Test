@@ -19,6 +19,12 @@ class Database:
             raise
     def close(self):
         self.conn.close()
+
+    def count_sessions(self) -> int:
+        """Return the total number of stored scan sessions."""
+        return self.conn.execute(
+            "SELECT COUNT(*) FROM scan_sessions"
+        ).fetchone()[0]
     
     def save(self, host, observations):
         """Preserve compatibility with the legacy tuple interface."""
@@ -417,6 +423,7 @@ class Database:
             }
             for row in rows
         ]
+    
 
     def integrity_report(self) -> dict:
         """Inspect database integrity without modifying data."""
@@ -525,3 +532,4 @@ class Database:
             "legacy_observations": legacy_observations,
             "record_counts": counts,
         }
+

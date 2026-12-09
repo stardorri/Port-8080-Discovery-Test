@@ -29,3 +29,5 @@ venv/
 # Operating system files
 .DS_Store
 Thumbs.db
+# Temporary review archive
+capstone-review.zip

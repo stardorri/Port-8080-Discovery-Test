@@ -850,5 +850,50 @@ class TestDatabaseIntegrity(unittest.TestCase):
         self.assertEqual(before, after)
 
 
+class TestSessionCount(unittest.TestCase):
+
+    def setUp(self):
+        self.db = Database(":memory:")
+
+    def tearDown(self):
+        self.db.close()
+
+    def test_empty_session_count(self):
+        self.assertEqual(self.db.count_sessions(), 0)
+
+    def test_single_session_count(self):
+        observations = [
+            PortObservation(
+                "127.0.0.1",
+                8080,
+                "open",
+            )
+        ]
+
+        self.db.save_observations(
+            "127.0.0.1",
+            observations,
+        )
+
+        self.assertEqual(self.db.count_sessions(), 1)
+
+    def test_multiple_session_count(self):
+        observations = [
+            PortObservation(
+                "127.0.0.1",
+                8080,
+                "open",
+            )
+        ]
+
+        for _ in range(5):
+            self.db.save_observations(
+                "127.0.0.1",
+                observations,
+            )
+
+        self.assertEqual(self.db.count_sessions(), 5)
+
+
 if __name__ == "__main__":
     unittest.main()
