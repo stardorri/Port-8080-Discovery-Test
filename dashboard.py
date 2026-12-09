@@ -698,7 +698,7 @@ def main():
     )
 
     st.sidebar.divider()
-    st.sidebar.caption("Version 0.9.0")
+    st.sidebar.caption("Version 1.0.0")
     st.sidebar.caption("Authorized local testing only")
     st.sidebar.caption(f"Database: {DB_PATH.name}")
 
