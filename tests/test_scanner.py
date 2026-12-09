@@ -3,6 +3,8 @@
 
 import unittest
 from unittest.mock import patch
+from enhanced.models import PortObservation
+from enhanced.scanner import scan_observations
 
 from enhanced.scanner import (
     validate_target,
@@ -103,6 +105,23 @@ class TestPortChecks(unittest.TestCase):
             ("127.0.0.1", 8080, "open"),
             ("127.0.0.1", 8081, "open"),
         ])
+
+    
+    @patch("enhanced.scanner.check_port")
+    def test_structured_observations(self, mock_check):
+        mock_check.return_value = "open"
+
+        results = scan_observations(
+            "127.0.0.1", 8080, 8081
+        )
+
+        self.assertEqual(results, [
+            PortObservation("127.0.0.1", 8080, "open"),
+            PortObservation("127.0.0.1", 8081, "open"),
+        ])
+
+        self.assertIsInstance(results[0], PortObservation)
+
 
 
 if __name__ == "__main__":

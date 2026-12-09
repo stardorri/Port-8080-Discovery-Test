@@ -3,6 +3,7 @@
 
 import ipaddress
 import socket
+from .models import PortObservation, PortStatus
 
 # Scanner configuration
 MAX_PORTS = 128
@@ -35,7 +36,7 @@ def validate_port_range(start: int, end: int) -> None:
         )
 
 
-def check_port(host: str, port: int) -> str:
+def check_port(host: str, port: int) -> PortStatus:
     """Check the TCP connection status of one authorized port."""
     host = validate_target(host)
     validate_port_range(port, port)
@@ -56,19 +57,39 @@ def check_port(host: str, port: int) -> str:
         return "unknown"
 
 
+
+def scan_observations(
+    host: str,
+    start: int,
+    end: int
+) -> list[PortObservation]:
+    """Scan an authorized target and return structured observations."""
+    host = validate_target(host)
+    validate_port_range(start, end)
+
+    results: list[PortObservation] = []
+
+    for port in range(start, end + 1):
+        status = check_port(host, port)
+
+        observation = PortObservation(
+            host=host,
+            port=port,
+            status=status
+        )
+
+        results.append(observation)
+
+    return results
+
+
 def scan(
     host: str,
     start: int,
     end: int
 ) -> list[tuple[str, int, str]]:
-    """Scan an authorized target and return port observations."""
-    host = validate_target(host)
-    validate_port_range(start, end)
-
-    results = []
-
-    for port in range(start, end + 1):
-        status = check_port(host, port)
-        results.append((host, port, status))
-
-    return results
+    """Return observations in the legacy tuple format."""
+    return [
+        observation.to_tuple()
+        for observation in scan_observations(host, start, end)
+    ]
